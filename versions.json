@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "mods": {
+    "turtle.ft2.modhub":          { "name": "Turtle's Mod Hub",  "nexus_id": 0, "latest": "1.5.0", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.clearplot":       { "name": "Easy Delete",       "nexus_id": 0, "latest": "1.2.4", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.farmswitcher":    { "name": "Farm Hotkeys",      "nexus_id": 0, "latest": "1.2.3", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.skiparrivalcam":  { "name": "Instant Camera",    "nexus_id": 0, "latest": "1.0.0", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.cheatswindow":    { "name": "Cheats Window",     "nexus_id": 0, "latest": "0.9.1", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.freecam":         { "name": "Free Cam",          "nexus_id": 0, "latest": "0.1.1", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.autoplow":        { "name": "Auto Plow",         "nexus_id": 0, "latest": "1.1.1", "url": "", "tested": ["1.0.29"] },
+    "turtle.ft2.mapunlock":       { "name": "Map Unlock",        "nexus_id": 0, "latest": "1.0.5", "url": "", "tested": ["1.0.29"] }
+  }
+}
