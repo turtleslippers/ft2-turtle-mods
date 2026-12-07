@@ -13,6 +13,7 @@ Mark-tested run (the "Mark mods as tested" button):
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -75,6 +76,9 @@ def update_from_nexus(data):
             print(f"{guid}: could not read Nexus mod {mod_id}: {e}")
             continue
         version = str(info.get("version") or "").strip().lstrip("vV")
+        if version and not re.fullmatch(r"\d+(\.\d+){1,3}", version):
+            print(f"{guid}: Nexus version box says '{version}', which is not like 1.2.3: ignored")
+            version = ""
         url = f"https://www.nexusmods.com/{GAME}/mods/{mod_id}"
         if version and version != mod.get("latest"):
             print(f"{guid}: new version {mod.get('latest')} -> {version}")
