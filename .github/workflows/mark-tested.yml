@@ -1,0 +1,37 @@
+name: Mark mods as tested
+
+on:
+  workflow_dispatch:
+    inputs:
+      game_version:
+        description: "Game version you tested on (leave blank = the game's current Steam build)"
+        required: false
+        default: ""
+      mods:
+        description: "Which mods: all, or names like Easy Delete, Free Cam"
+        required: false
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mark as tested
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+          MODS: ${{ inputs.mods }}
+        run: python update_versions.py --mark-tested "$GAME_VERSION" "$MODS"
+      - name: Save changes
+        run: |
+          if git diff --quiet; then echo "nothing to save"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Mark mods as tested"
+          git push
