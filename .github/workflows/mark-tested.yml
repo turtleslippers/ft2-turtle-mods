@@ -2,7 +2,7 @@ name: Mark mods as tested
 
 # Tick the mods you checked, then click "Run workflow".
 # Adding a new mod later: copy one checkbox block below and one line in "Pick mods".
-# (GitHub allows up to 10 boxes here: 9 are used now.)
+# (GitHub allows up to 10 boxes here: all 10 are used now. For the next new mod, merge boxes.)
 
 on:
   workflow_dispatch:
@@ -43,6 +43,10 @@ on:
         description: "Map Unlock"
         type: boolean
         default: true
+      better_paths:
+        description: "Better Paths"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -67,6 +71,7 @@ jobs:
           if [ "${{ inputs.free_cam }}" = "true" ]; then mods="$mods,turtle.ft2.freecam"; fi
           if [ "${{ inputs.auto_plow }}" = "true" ]; then mods="$mods,turtle.ft2.autoplow"; fi
           if [ "${{ inputs.map_unlock }}" = "true" ]; then mods="$mods,turtle.ft2.mapunlock"; fi
+          if [ "${{ inputs.better_paths }}" = "true" ]; then mods="$mods,turtle.ft2.betterpaths"; fi
           echo "mods=${mods#,}" >> "$GITHUB_OUTPUT"
       - name: Mark as tested
         if: steps.pick.outputs.mods != ''
