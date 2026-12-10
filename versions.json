@@ -3,9 +3,9 @@
   "mods": {
     "turtle.ft2.modhub": {
       "name": "Turtle's Mod Hub",
-      "nexus_id": 0,
-      "latest": "1.5.1",
-      "url": "",
+      "nexus_id": 25,
+      "latest": "1.10.8",
+      "url": "https://www.nexusmods.com/farmtogether2/mods/25",
       "tested": [
         "1.0.29",
         "26706497"
@@ -73,9 +73,19 @@
     },
     "turtle.ft2.mapunlock": {
       "name": "Map Unlock",
-      "nexus_id": 0,
-      "latest": "1.0.5",
-      "url": "",
+      "nexus_id": 26,
+      "latest": "1.2.4",
+      "url": "https://www.nexusmods.com/farmtogether2/mods/26",
+      "tested": [
+        "1.0.29",
+        "26706497"
+      ]
+    },
+    "turtle.ft2.betterpaths": {
+      "name": "Better Paths",
+      "nexus_id": 27,
+      "latest": "2.3.7",
+      "url": "https://www.nexusmods.com/farmtogether2/mods/27",
       "tested": [
         "1.0.29",
         "26706497"
