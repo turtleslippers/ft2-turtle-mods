@@ -74,7 +74,7 @@
     "turtle.ft2.mapunlock": {
       "name": "Map Unlock",
       "nexus_id": 26,
-      "latest": "1.2.4",
+      "latest": "1.3.2",
       "url": "https://www.nexusmods.com/farmtogether2/mods/26",
       "tested": [
         "1.0.29",
