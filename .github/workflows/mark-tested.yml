@@ -1,8 +1,6 @@
 name: Mark mods as tested
 
-# Tick the mods you checked, then click "Run workflow".
-# Adding a new mod later: copy one checkbox block below and one line in "Pick mods".
-# (GitHub allows up to 10 boxes here, counting the game version box: all 10 are used now. For the next new mod, merge boxes.)
+# Leave "All mods" ticked and click "Run workflow". New mods in versions.json are covered automatically.
 
 on:
   workflow_dispatch:
@@ -11,40 +9,8 @@ on:
         description: "Game version you tested on (leave blank = the game's current Steam build)"
         required: false
         default: ""
-      modhub:
-        description: "Turtle's Mod Hub"
-        type: boolean
-        default: true
-      easy_delete:
-        description: "Easy Delete"
-        type: boolean
-        default: true
-      farm_hotkeys:
-        description: "Farm Hotkeys"
-        type: boolean
-        default: true
-      instant_camera:
-        description: "Instant Camera"
-        type: boolean
-        default: true
-      map_unlock:
-        description: "Map Unlock"
-        type: boolean
-        default: true
-      better_paths:
-        description: "Better Paths"
-        type: boolean
-        default: true
-      save_manager:
-        description: "Save Manager"
-        type: boolean
-        default: true
-      easy_build:
-        description: "Easy Build"
-        type: boolean
-        default: true
-      better_shop:
-        description: "Better Shop"
+      all_mods:
+        description: "All mods"
         type: boolean
         default: true
 
@@ -59,26 +25,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Pick mods
-        id: pick
-        run: |
-          mods=""
-          if [ "${{ inputs.modhub }}" = "true" ]; then mods="$mods,turtle.ft2.modhub"; fi
-          if [ "${{ inputs.easy_delete }}" = "true" ]; then mods="$mods,turtle.ft2.clearplot"; fi
-          if [ "${{ inputs.farm_hotkeys }}" = "true" ]; then mods="$mods,turtle.ft2.farmswitcher"; fi
-          if [ "${{ inputs.instant_camera }}" = "true" ]; then mods="$mods,turtle.ft2.skiparrivalcam"; fi
-          if [ "${{ inputs.map_unlock }}" = "true" ]; then mods="$mods,turtle.ft2.mapunlock"; fi
-          if [ "${{ inputs.better_paths }}" = "true" ]; then mods="$mods,turtle.ft2.betterpaths"; fi
-          if [ "${{ inputs.save_manager }}" = "true" ]; then mods="$mods,turtle.ft2.savemanager"; fi
-          if [ "${{ inputs.easy_build }}" = "true" ]; then mods="$mods,turtle.ft2.easybuild"; fi
-          if [ "${{ inputs.better_shop }}" = "true" ]; then mods="$mods,turtle.ft2.bettershop"; fi
-          echo "mods=${mods#,}" >> "$GITHUB_OUTPUT"
       - name: Mark as tested
-        if: steps.pick.outputs.mods != ''
+        if: inputs.all_mods
         env:
           GAME_VERSION: ${{ inputs.game_version }}
-          MODS: ${{ steps.pick.outputs.mods }}
-        run: python update_versions.py --mark-tested "$GAME_VERSION" "$MODS"
+        run: python update_versions.py --mark-tested "$GAME_VERSION" "all"
       - name: Save changes
         run: |
           if git diff --quiet; then echo "nothing to save"; exit 0; fi
