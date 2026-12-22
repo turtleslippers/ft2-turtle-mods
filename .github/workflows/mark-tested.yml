@@ -2,7 +2,7 @@ name: Mark mods as tested
 
 # Tick the mods you checked, then click "Run workflow".
 # Adding a new mod later: copy one checkbox block below and one line in "Pick mods".
-# (GitHub allows up to 10 boxes here, counting the game version box: 9 are used now.)
+# (GitHub allows up to 10 boxes here, counting the game version box: all 10 are used now. For the next new mod, merge boxes.)
 
 on:
   workflow_dispatch:
@@ -43,6 +43,10 @@ on:
         description: "Easy Build"
         type: boolean
         default: true
+      better_shop:
+        description: "Better Shop"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -67,6 +71,7 @@ jobs:
           if [ "${{ inputs.better_paths }}" = "true" ]; then mods="$mods,turtle.ft2.betterpaths"; fi
           if [ "${{ inputs.save_manager }}" = "true" ]; then mods="$mods,turtle.ft2.savemanager"; fi
           if [ "${{ inputs.easy_build }}" = "true" ]; then mods="$mods,turtle.ft2.easybuild"; fi
+          if [ "${{ inputs.better_shop }}" = "true" ]; then mods="$mods,turtle.ft2.bettershop"; fi
           echo "mods=${mods#,}" >> "$GITHUB_OUTPUT"
       - name: Mark as tested
         if: steps.pick.outputs.mods != ''

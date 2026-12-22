@@ -86,6 +86,16 @@
         "1.0.29",
         "27121137"
       ]
+    },
+    "turtle.ft2.bettershop": {
+      "name": "Better Shop",
+      "nexus_id": 32,
+      "latest": "1.0.1",
+      "url": "https://www.nexusmods.com/farmtogether2/mods/32",
+      "tested": [
+        "1.0.29",
+        "27121137"
+      ]
     }
   }
 }
