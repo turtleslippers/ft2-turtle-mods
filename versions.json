@@ -80,7 +80,7 @@
     "turtle.ft2.easybuild": {
       "name": "Easy Build",
       "nexus_id": 31,
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "url": "https://www.nexusmods.com/farmtogether2/mods/31",
       "tested": [
         "1.0.29",
@@ -100,7 +100,7 @@
     "turtle.ft2.betterquests": {
       "name": "Better Quests",
       "nexus_id": 33,
-      "latest": "1.1.8",
+      "latest": "1.1.10",
       "url": "https://www.nexusmods.com/farmtogether2/mods/33",
       "tested": [
         "1.0.29",
