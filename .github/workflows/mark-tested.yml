@@ -2,7 +2,7 @@ name: Mark mods as tested
 
 # Tick the mods you checked, then click "Run workflow".
 # Adding a new mod later: copy one checkbox block below and one line in "Pick mods".
-# (GitHub allows up to 10 boxes here: all 10 are used now. For the next new mod, merge boxes.)
+# (GitHub allows up to 10 boxes here, counting the game version box: 9 are used now.)
 
 on:
   workflow_dispatch:
@@ -27,24 +27,20 @@ on:
         description: "Instant Camera"
         type: boolean
         default: true
-      cheats_window:
-        description: "Cheats Window"
-        type: boolean
-        default: true
-      free_cam:
-        description: "Free Cam"
-        type: boolean
-        default: true
-      auto_plow:
-        description: "Auto Plow"
-        type: boolean
-        default: true
       map_unlock:
         description: "Map Unlock"
         type: boolean
         default: true
       better_paths:
         description: "Better Paths"
+        type: boolean
+        default: true
+      save_manager:
+        description: "Save Manager"
+        type: boolean
+        default: true
+      easy_build:
+        description: "Easy Build"
         type: boolean
         default: true
 
@@ -67,11 +63,10 @@ jobs:
           if [ "${{ inputs.easy_delete }}" = "true" ]; then mods="$mods,turtle.ft2.clearplot"; fi
           if [ "${{ inputs.farm_hotkeys }}" = "true" ]; then mods="$mods,turtle.ft2.farmswitcher"; fi
           if [ "${{ inputs.instant_camera }}" = "true" ]; then mods="$mods,turtle.ft2.skiparrivalcam"; fi
-          if [ "${{ inputs.cheats_window }}" = "true" ]; then mods="$mods,turtle.ft2.cheatswindow"; fi
-          if [ "${{ inputs.free_cam }}" = "true" ]; then mods="$mods,turtle.ft2.freecam"; fi
-          if [ "${{ inputs.auto_plow }}" = "true" ]; then mods="$mods,turtle.ft2.autoplow"; fi
           if [ "${{ inputs.map_unlock }}" = "true" ]; then mods="$mods,turtle.ft2.mapunlock"; fi
           if [ "${{ inputs.better_paths }}" = "true" ]; then mods="$mods,turtle.ft2.betterpaths"; fi
+          if [ "${{ inputs.save_manager }}" = "true" ]; then mods="$mods,turtle.ft2.savemanager"; fi
+          if [ "${{ inputs.easy_build }}" = "true" ]; then mods="$mods,turtle.ft2.easybuild"; fi
           echo "mods=${mods#,}" >> "$GITHUB_OUTPUT"
       - name: Mark as tested
         if: steps.pick.outputs.mods != ''
