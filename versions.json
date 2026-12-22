@@ -99,6 +99,16 @@
         "26706497",
         "27121137"
       ]
+    },
+    "turtle.ft2.savemanager": {
+      "name": "Save Manager",
+      "nexus_id": 30,
+      "latest": "1.0.2",
+      "url": "https://www.nexusmods.com/farmtogether2/mods/30",
+      "tested": [
+        "1.0.29",
+        "27121137"
+      ]
     }
   }
 }
