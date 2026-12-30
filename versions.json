@@ -4,7 +4,7 @@
     "turtle.ft2.modhub": {
       "name": "Turtle's Mod Hub",
       "nexus_id": 25,
-      "latest": "1.12.4",
+      "latest": "1.12.5",
       "url": "https://www.nexusmods.com/farmtogether2/mods/25",
       "tested": [
         "1.0.29",
@@ -15,7 +15,7 @@
     "turtle.ft2.clearplot": {
       "name": "Easy Delete",
       "nexus_id": 22,
-      "latest": "1.7.7",
+      "latest": "1.7.8",
       "url": "https://www.nexusmods.com/farmtogether2/mods/22",
       "tested": [
         "1.0.29",
@@ -26,7 +26,7 @@
     "turtle.ft2.farmswitcher": {
       "name": "Farm Hotkeys",
       "nexus_id": 23,
-      "latest": "1.3.16",
+      "latest": "1.3.17",
       "url": "https://www.nexusmods.com/farmtogether2/mods/23",
       "tested": [
         "1.0.29",
@@ -48,7 +48,7 @@
     "turtle.ft2.mapunlock": {
       "name": "Map Unlock",
       "nexus_id": 26,
-      "latest": "1.3.6",
+      "latest": "1.3.7",
       "url": "https://www.nexusmods.com/farmtogether2/mods/26",
       "tested": [
         "1.0.29",
@@ -100,7 +100,7 @@
     "turtle.ft2.betterquests": {
       "name": "Better Quests",
       "nexus_id": 33,
-      "latest": "1.1.16",
+      "latest": "1.1.18",
       "url": "https://www.nexusmods.com/farmtogether2/mods/33",
       "tested": [
         "1.0.29",
